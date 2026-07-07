@@ -1,0 +1,66 @@
+{
+ "actions": [],
+ "creation": "2021-05-11 10:25:54.167580",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "recipe",
+  "deliveryquantity",
+  "cookingquantity",
+  "deliveryprice",
+  "discountedprice",
+  "rawitemscost"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "fieldname": "recipe",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Recipe"
+  },
+  {
+   "columns": 1,
+   "fieldname": "deliveryquantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "DeliveryQuantity"
+  },
+  {
+   "fieldname": "cookingquantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "CookingQuantity"
+  },
+  {
+   "fieldname": "deliveryprice",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "DeliveryPrice"
+  },
+  {
+   "fieldname": "rawitemscost",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "RawItemsCost"
+  },
+  {
+   "fieldname": "discountedprice",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "DiscountedPrice"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2021-05-15 23:23:34.174478",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "ProductionOverall_Items",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

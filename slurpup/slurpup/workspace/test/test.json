@@ -1,0 +1,40 @@
+{
+ "category": "Modules",
+ "charts": [],
+ "creation": "2021-04-14 11:09:18.999937",
+ "developer_mode_only": 0,
+ "disable_user_customization": 0,
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "extends_another_page": 0,
+ "hide_custom": 0,
+ "icon": "tool",
+ "idx": 0,
+ "is_default": 0,
+ "is_standard": 1,
+ "label": "Test",
+ "links": [],
+ "modified": "2021-04-14 11:19:49.314888",
+ "modified_by": "Administrator",
+ "module": "slurPup",
+ "name": "Test",
+ "owner": "Administrator",
+ "pin_to_bottom": 0,
+ "pin_to_top": 0,
+ "shortcuts": [
+  {
+   "doc_view": "List",
+   "icon": "tool",
+   "label": "deliveries",
+   "link_to": "DeliveryItem",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "subscriptions",
+   "link_to": "MonthlyDelivery",
+   "type": "DocType"
+  }
+ ],
+ "shortcuts_label": "test"
+}

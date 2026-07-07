@@ -1,0 +1,249 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:name1",
+ "creation": "2021-04-11 09:25:43.611611",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "name1",
+  "email",
+  "phone_no",
+  "discount_percentage",
+  "delivery_charge",
+  "address",
+  "column_break_9ygmk",
+  "delivery_partner",
+  "latitude",
+  "longitude",
+  "location",
+  "gst_details_section",
+  "gst_no",
+  "business_name",
+  "column_break_16",
+  "business_address",
+  "subscription_settings_section",
+  "has_subscription",
+  "section_break_20",
+  "subscription_info",
+  "section_break_yflde",
+  "gmap_place_id",
+  "gmap_location_type",
+  "search_address",
+  "found_address",
+  "zapster_rate",
+  "column_break_m1mzh",
+  "final_logic",
+  "distance_from_slurpup",
+  "mark",
+  "calculate_rate"
+ ],
+ "fields": [
+  {
+   "fieldname": "name1",
+   "fieldtype": "Data",
+   "label": "Name",
+   "unique": 1
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "fieldname": "phone_no",
+   "fieldtype": "Data",
+   "label": "Phone No"
+  },
+  {
+   "fieldname": "search_address",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "label": "Search Address"
+  },
+  {
+   "fieldname": "found_address",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "label": "Found Address"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "9"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "9"
+  },
+  {
+   "fieldname": "gmap_place_id",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "label": "Gmap place ID"
+  },
+  {
+   "fieldname": "gmap_location_type",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Gmap location Type"
+  },
+  {
+   "fieldname": "distance_from_slurpup",
+   "fieldtype": "Float",
+   "hidden": 1,
+   "label": "Distance From Slurpup (Km)"
+  },
+  {
+   "fieldname": "final_logic",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Final Logic"
+  },
+  {
+   "fieldname": "mark",
+   "fieldtype": "Button",
+   "hidden": 1,
+   "label": "Get Distance from Slurpup and Mark on Map"
+  },
+  {
+   "default": "\n",
+   "fieldname": "location",
+   "fieldtype": "HTML",
+   "label": "Map"
+  },
+  {
+   "fieldname": "zapster_rate",
+   "fieldtype": "Currency",
+   "hidden": 1,
+   "label": "Zapster Rate (rs)"
+  },
+  {
+   "depends_on": "eval: doc.has_subscription==1;",
+   "fieldname": "section_break_20",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "calculate_rate",
+   "fieldtype": "Button",
+   "hidden": 1,
+   "label": "Calculate Rate"
+  },
+  {
+   "fieldname": "discount_percentage",
+   "fieldtype": "Float",
+   "label": "Discount Percentage",
+   "precision": "2"
+  },
+  {
+   "fieldname": "delivery_charge",
+   "fieldtype": "Float",
+   "label": "Delivery Charge",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_9ygmk",
+   "fieldtype": "Column Break"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_yflde",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_m1mzh",
+   "fieldtype": "Column Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "subscription_info",
+   "fieldtype": "Table",
+   "label": "Subscription Info",
+   "options": "Subscription Master"
+  },
+  {
+   "fieldname": "delivery_partner",
+   "fieldtype": "Link",
+   "label": "Delivery Partner",
+   "options": "Delivery Partners"
+  },
+  {
+   "fieldname": "gst_details_section",
+   "fieldtype": "Section Break",
+   "label": "GST Details"
+  },
+  {
+   "fieldname": "gst_no",
+   "fieldtype": "Data",
+   "label": "GST No"
+  },
+  {
+   "fieldname": "business_name",
+   "fieldtype": "Data",
+   "label": "Business Name"
+  },
+  {
+   "default": "0",
+   "fieldname": "has_subscription",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Has Subscription"
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "business_address",
+   "fieldtype": "Small Text",
+   "label": "Business Address"
+  },
+  {
+   "fieldname": "subscription_settings_section",
+   "fieldtype": "Section Break",
+   "label": "Subscription Settings"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-01-18 20:14:10.875866",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "Customers",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "DeliveryManager",
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

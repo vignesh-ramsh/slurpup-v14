@@ -1,0 +1,98 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:code",
+ "creation": "2021-04-11 16:14:42.207772",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "name1",
+  "code",
+  "type",
+  "section_break_1",
+  "cq_formula",
+  "multiplier",
+  "adder",
+  "section_break_3",
+  "basequantity",
+  "recipe"
+ ],
+ "fields": [
+  {
+   "fieldname": "name1",
+   "fieldtype": "Data",
+   "label": "Name"
+  },
+  {
+   "fieldname": "code",
+   "fieldtype": "Data",
+   "label": "Code",
+   "unique": 1
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "basequantity",
+   "fieldtype": "Data",
+   "label": "BaseQuantity"
+  },
+  {
+   "fieldname": "recipe",
+   "fieldtype": "Table",
+   "label": "Recipe",
+   "options": "Recipe_Items"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "cq_formula",
+   "fieldtype": "Heading",
+   "label": "CQ_formula"
+  },
+  {
+   "fieldname": "multiplier",
+   "fieldtype": "Data",
+   "label": "Multiplier"
+  },
+  {
+   "fieldname": "adder",
+   "fieldtype": "Data",
+   "label": "Adder"
+  },
+  {
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "REGULAR\nCUSTOMISED\nBONE BROTH\nTREATS"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-11-08 23:24:24.463444",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "Recipes",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

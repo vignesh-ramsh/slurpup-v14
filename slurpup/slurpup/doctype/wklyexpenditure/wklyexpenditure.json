@@ -1,0 +1,338 @@
+{
+ "actions": [],
+ "autoname": "field:week",
+ "creation": "2021-05-16 00:42:04.340250",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "week",
+  "startdate",
+  "refresh_values",
+  "column_break_2",
+  "vegcombination",
+  "enddate",
+  "section_break_2",
+  "purchaseitemsmeat",
+  "section_break_9",
+  "total_meat",
+  "total_meat_quantities",
+  "refreshmeattotal",
+  "column_break_13",
+  "actual_meat",
+  "section_break_4",
+  "purchaseitemsorgans",
+  "section_break_17",
+  "total_organs",
+  "refreshorganstotal",
+  "column_break_19",
+  "actual_organs",
+  "section_break_12",
+  "purchaseitemsveg",
+  "section_break_24",
+  "total_veg",
+  "refreshvegtotal",
+  "column_break_27",
+  "actual_veg",
+  "section_break_5",
+  "ramani_overall",
+  "weeklycost",
+  "transferredamount",
+  "column_break_32",
+  "refresh_actuals",
+  "actual_amount",
+  "carryover",
+  "balance",
+  "balance_dir_text",
+  "section_break_16",
+  "other_expenditures",
+  "other_items",
+  "total_others",
+  "refresh_others",
+  "section_break_43",
+  "final_weekly",
+  "refresh_final",
+  "savings",
+  "section_break_45",
+  "refresh_html",
+  "breakup"
+ ],
+ "fields": [
+  {
+   "fieldname": "week",
+   "fieldtype": "Link",
+   "label": "Week",
+   "options": "WeekDef",
+   "unique": 1
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "purchaseitemsmeat",
+   "fieldtype": "Table",
+   "label": "PurchaseItemsMeat",
+   "options": "WklyPurchasePlanItems"
+  },
+  {
+   "fieldname": "purchaseitemsveg",
+   "fieldtype": "Table",
+   "label": "PurchaseItemsVeg",
+   "options": "WklyPurchasePlanItems"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "transferredamount",
+   "fieldtype": "Currency",
+   "label": "TransferredAmount"
+  },
+  {
+   "fieldname": "actual_amount",
+   "fieldtype": "Currency",
+   "label": "Total Actuals",
+   "read_only": 1
+  },
+  {
+   "fieldname": "balance",
+   "fieldtype": "Currency",
+   "label": "Balance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Carrot-Broccoli",
+   "fieldname": "vegcombination",
+   "fieldtype": "Link",
+   "label": "VegCombination",
+   "options": "VegCombinations"
+  },
+  {
+   "fieldname": "startdate",
+   "fieldtype": "Date",
+   "label": "startDate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "enddate",
+   "fieldtype": "Date",
+   "label": "endDate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_16",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "breakup",
+   "fieldtype": "HTML",
+   "label": "Full Breakup"
+  },
+  {
+   "fieldname": "total_meat",
+   "fieldtype": "Currency",
+   "label": "Total Meat Cost"
+  },
+  {
+   "fieldname": "total_veg",
+   "fieldtype": "Currency",
+   "label": "Total Veg"
+  },
+  {
+   "fieldname": "purchaseitemsorgans",
+   "fieldtype": "Table",
+   "label": "PurchaseItemsOrgans",
+   "options": "WklyPurchasePlanItems"
+  },
+  {
+   "fieldname": "total_organs",
+   "fieldtype": "Currency",
+   "label": "Total Organs"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "weeklycost",
+   "fieldtype": "Currency",
+   "label": "TotalWeeklyCost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "refresh_values",
+   "fieldtype": "Button",
+   "label": "Refresh"
+  },
+  {
+   "fieldname": "refreshmeattotal",
+   "fieldtype": "Button",
+   "label": "RefreshMeatTotal"
+  },
+  {
+   "fieldname": "refreshorganstotal",
+   "fieldtype": "Button",
+   "label": "RefreshOrgansTotal"
+  },
+  {
+   "fieldname": "refreshvegtotal",
+   "fieldtype": "Button",
+   "label": "RefreshVegTotal"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total_meat_quantities",
+   "fieldtype": "Text",
+   "label": "Total Meat Quantities",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "actual_meat",
+   "fieldtype": "Currency",
+   "label": "Actual Meat Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_19",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "actual_organs",
+   "fieldtype": "Currency",
+   "label": "Actual Organs Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "actual_veg",
+   "fieldtype": "Currency",
+   "label": "Actual VegetablesCost"
+  },
+  {
+   "fieldname": "section_break_17",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "section_break_24",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_27",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_32",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "refresh_html",
+   "fieldtype": "Button",
+   "label": "Show Breakup"
+  },
+  {
+   "fieldname": "refresh_actuals",
+   "fieldtype": "Button",
+   "label": "Refresh Actuals"
+  },
+  {
+   "fieldname": "ramani_overall",
+   "fieldtype": "Heading",
+   "label": "Ramani Overall"
+  },
+  {
+   "default": "0",
+   "fieldname": "carryover",
+   "fieldtype": "Currency",
+   "label": "Outstanding Amounts"
+  },
+  {
+   "fieldname": "balance_dir_text",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "other_expenditures",
+   "fieldtype": "Heading",
+   "label": "Other Expenditures"
+  },
+  {
+   "fieldname": "other_items",
+   "fieldtype": "Table",
+   "label": "Other Items",
+   "options": "OtherExpenditureTableItems"
+  },
+  {
+   "fieldname": "total_others",
+   "fieldtype": "Currency",
+   "label": "Total Other Expenditures"
+  },
+  {
+   "fieldname": "section_break_43",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "final_weekly",
+   "fieldtype": "Currency",
+   "label": "This Weeks Total Expenditure"
+  },
+  {
+   "fieldname": "section_break_45",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "refresh_others",
+   "fieldtype": "Button",
+   "label": "Refresh Others"
+  },
+  {
+   "fieldname": "refresh_final",
+   "fieldtype": "Button",
+   "label": "Refresh Final"
+  },
+  {
+   "fieldname": "savings",
+   "fieldtype": "Currency",
+   "label": "Money Transferred To FDs"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2021-06-12 13:45:31.431848",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "WklyExpenditure",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

@@ -1,0 +1,54 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2022-03-27 20:34:22.987018",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "zapster_price_img",
+  "zapster_prices_image",
+  "zapster_rate_table"
+ ],
+ "fields": [
+  {
+   "fieldname": "zapster_prices_image",
+   "fieldtype": "Image",
+   "label": "Zapster Prices Image",
+   "options": "zapster_price_img"
+  },
+  {
+   "fieldname": "zapster_rate_table",
+   "fieldtype": "Table",
+   "label": "Zapster Rate Table",
+   "options": "ZapsterRateCard"
+  },
+  {
+   "fieldname": "zapster_price_img",
+   "fieldtype": "Attach",
+   "label": "Zapster Prices Attach"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2022-03-27 20:36:28.955928",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "ZapsterRates",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

@@ -1,0 +1,52 @@
+{
+ "actions": [],
+ "creation": "2021-06-20 17:36:35.801095",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item",
+  "boughtquantity",
+  "estimatedcost",
+  "actualcost"
+ ],
+ "fields": [
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "options": "RawItems"
+  },
+  {
+   "fieldname": "boughtquantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "BoughtQuantity"
+  },
+  {
+   "fieldname": "estimatedcost",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "EstimatedCost"
+  },
+  {
+   "fieldname": "actualcost",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "ActualCost"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2021-06-20 18:15:56.921675",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "MeatActualItems",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

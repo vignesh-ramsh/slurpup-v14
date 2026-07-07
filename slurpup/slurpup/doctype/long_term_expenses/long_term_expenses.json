@@ -1,0 +1,52 @@
+{
+ "actions": [],
+ "creation": "2021-12-05 17:50:55.984172",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "expenditure",
+  "category",
+  "amount",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "expenditure",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Expenditure"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Category",
+   "options": "Capital\nMarketing\nAdvance Payments\nCompany Expenses\nOffice Expenses"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text",
+   "in_list_view": 1,
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2021-12-05 17:50:55.984172",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "Long_Term_Expenses",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

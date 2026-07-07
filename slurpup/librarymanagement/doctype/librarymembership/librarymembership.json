@@ -1,0 +1,96 @@
+{
+ "actions": [],
+ "autoname": "format:LMS-{#####}",
+ "creation": "2021-04-11 10:04:16.745057",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "librarymember",
+  "fullnamemembership",
+  "from_",
+  "to_",
+  "paid",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "librarymember",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "LibraryMember",
+   "options": "LibraryUser",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "paid",
+   "fieldtype": "Check",
+   "label": "Paid"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "LibraryMembership",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fetch_from": "LibraryUser.fullname",
+   "fieldname": "fullnamemembership",
+   "fieldtype": "Data",
+   "label": "FullName",
+   "read_only": 1
+  },
+  {
+   "fieldname": "from_",
+   "fieldtype": "Date",
+   "label": "From"
+  },
+  {
+   "fieldname": "to_",
+   "fieldtype": "Date",
+   "label": "To"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2021-04-11 10:49:56.553876",
+ "modified_by": "Administrator",
+ "module": "LibraryManagement",
+ "name": "LibraryMembership",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Librarian",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "fullnamemembership",
+ "track_changes": 1
+}

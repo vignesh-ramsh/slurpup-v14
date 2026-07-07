@@ -1,0 +1,5 @@
+frappe
+openpyxl>=3.0.0
+reportlab>=3.6.0
+googlemaps>=4.6.0
+numpy>=1.24.0

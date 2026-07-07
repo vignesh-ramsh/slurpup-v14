@@ -1,0 +1,23 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "creation": "2021-05-07 16:48:26.158076",
+ "disable_prepared_report": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letter_head": "Slurpup",
+ "modified": "2021-05-14 18:42:53.668573",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "All Deliveries",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Delivery",
+ "report_name": "All Deliveries",
+ "report_type": "Script Report",
+ "roles": []
+}

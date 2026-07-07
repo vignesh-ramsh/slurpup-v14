@@ -1,0 +1,305 @@
+{
+ "actions": [],
+ "autoname": "field:week",
+ "creation": "2021-06-20 14:23:38.172119",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "week",
+  "startdate",
+  "refresh_values",
+  "column_break_2",
+  "vegcombination",
+  "enddate",
+  "section_break_2",
+  "planning_expenses",
+  "purchaseitemsmeat",
+  "total_meat",
+  "total_meat_quantities",
+  "section_break_4",
+  "purchaseitemsveg",
+  "total_veg",
+  "section_break_43",
+  "force_refresh",
+  "weeklycost",
+  "column_break_19",
+  "credit_ramani",
+  "transferredamount",
+  "credit_record",
+  "section_break_9",
+  "meat",
+  "meat_table",
+  "section_break_5",
+  "ramani_vegetable_and_misc",
+  "ramanimisc",
+  "section_break_20",
+  "actual_amount",
+  "debit_ramani",
+  "debit_record",
+  "column_break_31",
+  "balance_dir_text",
+  "section_break_33",
+  "other_expenditures",
+  "other_items",
+  "long_term_expenses_heading",
+  "long_term_expense_table",
+  "final_weekly",
+  "final_long_term",
+  "section_break_45",
+  "breakup1",
+  "refresh_html",
+  "breakup"
+ ],
+ "fields": [
+  {
+   "fieldname": "week",
+   "fieldtype": "Link",
+   "label": "Week",
+   "options": "WeekDef",
+   "unique": 1
+  },
+  {
+   "fieldname": "startdate",
+   "fieldtype": "Date",
+   "label": "startDate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "refresh_values",
+   "fieldtype": "Button",
+   "label": "Refresh"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Carrot-Broccoli",
+   "fieldname": "vegcombination",
+   "fieldtype": "Link",
+   "label": "VegCombination",
+   "options": "VegCombinations"
+  },
+  {
+   "fieldname": "enddate",
+   "fieldtype": "Date",
+   "label": "endDate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "purchaseitemsmeat",
+   "fieldtype": "Table",
+   "label": "Meat Expenditure ",
+   "options": "WklyPurchasePlanItems"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total_meat",
+   "fieldtype": "Currency",
+   "label": "Total Meat And Organs Cost"
+  },
+  {
+   "fieldname": "total_meat_quantities",
+   "fieldtype": "Text",
+   "label": "Total Meat Quantities",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "purchaseitemsveg",
+   "fieldtype": "Table",
+   "label": "Veg Expenditure",
+   "options": "WklyPurchasePlanItems"
+  },
+  {
+   "fieldname": "total_veg",
+   "fieldtype": "Currency",
+   "label": "Total Veg"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "weeklycost",
+   "fieldtype": "Currency",
+   "label": "TotalPlannedWeeklyCost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "transferredamount",
+   "fieldtype": "Currency",
+   "label": "TransferredAmount"
+  },
+  {
+   "fieldname": "actual_amount",
+   "fieldtype": "Currency",
+   "label": "Total Actuals",
+   "read_only": 1
+  },
+  {
+   "fieldname": "balance_dir_text",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "other_expenditures",
+   "fieldtype": "Heading",
+   "label": "Charanyas Weekly Expenses"
+  },
+  {
+   "fieldname": "other_items",
+   "fieldtype": "Table",
+   "label": "Other Items",
+   "options": "OtherExpenditureTableItems"
+  },
+  {
+   "fieldname": "section_break_43",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "final_weekly",
+   "fieldtype": "Currency",
+   "label": "This Weeks Total Expenditure"
+  },
+  {
+   "fieldname": "section_break_45",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "refresh_html",
+   "fieldtype": "Button",
+   "label": "Show"
+  },
+  {
+   "fieldname": "breakup",
+   "fieldtype": "HTML",
+   "label": "Full Breakup"
+  },
+  {
+   "fieldname": "ramanimisc",
+   "fieldtype": "Table",
+   "label": "Non Meat items",
+   "options": "OtherExpenditureTableItems"
+  },
+  {
+   "fieldname": "section_break_33",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "meat",
+   "fieldtype": "Heading",
+   "label": "Actual Meat Expenses - Ramani"
+  },
+  {
+   "fieldname": "meat_table",
+   "fieldtype": "Table",
+   "label": "Meat Table",
+   "options": "MeatActualItems"
+  },
+  {
+   "fieldname": "section_break_20",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "ramani_vegetable_and_misc",
+   "fieldtype": "Heading",
+   "label": "Actual Veg And Misc Expenses - Ramani"
+  },
+  {
+   "fieldname": "breakup1",
+   "fieldtype": "HTML",
+   "label": "Full Breakup"
+  },
+  {
+   "fieldname": "planning_expenses",
+   "fieldtype": "Heading",
+   "label": "Planning Expenses"
+  },
+  {
+   "fieldname": "force_refresh",
+   "fieldtype": "Button",
+   "label": "Refresh Planned Expenses"
+  },
+  {
+   "fieldname": "column_break_19",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_31",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "credit_ramani",
+   "fieldtype": "Button",
+   "label": "Credit Ramani"
+  },
+  {
+   "fieldname": "debit_ramani",
+   "fieldtype": "Button",
+   "label": "Debit Ramanis Accounts"
+  },
+  {
+   "fieldname": "credit_record",
+   "fieldtype": "Data",
+   "label": "Credit Record"
+  },
+  {
+   "fieldname": "debit_record",
+   "fieldtype": "Data",
+   "label": "Debit Record"
+  },
+  {
+   "fieldname": "long_term_expenses_heading",
+   "fieldtype": "Heading",
+   "label": "Long Term Expenses"
+  },
+  {
+   "fieldname": "final_long_term",
+   "fieldtype": "Currency",
+   "label": "This Weeks Long Term Expenditure"
+  },
+  {
+   "fieldname": "long_term_expense_table",
+   "fieldtype": "Table",
+   "label": "Long Term ExpenseTable",
+   "options": "Long_Term_Expenses"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2021-12-05 18:10:21.636677",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "WeeklyExpenses",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

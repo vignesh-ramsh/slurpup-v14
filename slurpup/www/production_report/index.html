@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Production Report — Compact Material</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Axios -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+  <style>
+    :root{
+      --bg: #0b1220;
+      --page-bg: #f5f7fb;
+      --card-bg: #ffffff;
+      --text: #0f1724;
+      --muted: #6b7280;
+      --accent: #06b6d4;
+      --border: rgba(15,23,36,0.06);
+    }
+    [data-theme="dark"]{
+      --page-bg: #071021;
+      --card-bg: #0b1220;
+      --text: #e6eef8;
+      --muted: #9aa6b2;
+      --accent: #38bdf8;
+      --border: rgba(255,255,255,0.04);
+    }
+    [data-theme="light"]{
+      --page-bg: #f5f7fb;
+      --card-bg: #ffffff;
+      --text: #0f1724;
+      --muted: #6b7280;
+      --accent: #06b6d4;
+      --border: rgba(15,23,36,0.06);
+    }
+
+    html,body{
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Month picker - visible icon in dark mode */
+    input[type="month"] {
+      color-scheme: light dark;
+      background-image: url("data:image/svg+xml,%3Csvg fill='none' stroke='%23aaaaaa' stroke-width='2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='18' height='18' x='3' y='4' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 18px;
+      padding-right: 36px !important;
+    }
+
+    /* Compact Material card */
+    .mat-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      transition: box-shadow .14s ease, border-color .14s ease;
+      box-shadow: 0 1px 2px rgba(2,6,23,0.04);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      min-height: 110px;
+      padding: 12px;
+    }
+    .mat-card:hover {
+      box-shadow: 0 10px 30px rgba(2,6,23,0.14);
+      border-color: rgba(6,182,212,0.16);
+    }
+
+    .card-title { font-size: 0.95rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-sub { font-size: 0.75rem; color: var(--muted); margin-top:4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-qty { font-weight: 800; font-size: 1.35rem; color: var(--text); display:inline-block; vertical-align:middle; }
+    .card-unit { font-weight:600; font-size:0.8rem; color: var(--muted); margin-left:6px; vertical-align:middle; }
+
+    .cards-grid { display:grid; gap:12px; grid-template-columns: repeat(1, minmax(0,1fr)); }
+    @media (min-width:640px){ .cards-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (min-width:900px){ .cards-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+    @media (min-width:1100px){ .cards-grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+    @media (min-width:1400px){ .cards-grid { grid-template-columns: repeat(5, minmax(0,1fr)); } }
+
+    .filters {
+      display:flex;
+      align-items:flex-end;
+      gap:12px;
+      padding:10px;
+      border-radius:10px;
+      background: transparent;
+      flex-wrap: nowrap;
+    }
+    .filter-control {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding:8px 10px;
+      border-radius:8px;
+      min-width:180px;
+      color:var(--text);
+      box-sizing:border-box;
+    }
+
+    .muted { color: var(--muted); }
+
+    .category-title { color: var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:0.6px; }
+
+    .empty-state { padding:20px; border-radius:10px; background:var(--card-bg); border:1px solid var(--border); text-align:center; color:var(--muted); }
+  </style>
+</head>
+<body>
+
+  <div class="max-w-6xl mx-auto px-6 py-8">
+
+    <div class="flex items-start gap-4 mb-6">
+      <div>
+        <h1 class="text-2xl font-bold">Production Report</hh1>
+        <div class="muted text-sm mt-1">Monthly production (cooking) quantities by category</div>
+      </div>
+
+      <div class="ml-auto flex items-center gap-3">
+        <div id="loading" class="hidden items-center gap-2">
+          <svg class="animate-spin mr-2 h-5 w-5 text-cyan-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
+          <span class="muted text-sm">Loading</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <section class="filters mb-6">
+
+      <div style="display:flex;flex-direction:column;">
+        <label class="text-xs muted uppercase" for="monthInput">Month</label>
+        <input id="monthInput" class="filter-control" type="month" />
+      </div>
+
+      <div style="display:flex;flex-direction:column;">
+        <label class="text-xs muted uppercase" for="categoryInput">Category</label>
+        <select id="categoryInput" class="filter-control">
+          <option value="all">All</option>
+        </select>
+      </div>
+
+      <!-- 🔥 Replaced Reset button with Search -->
+      <div style="margin-left:auto; display:flex; gap:8px; align-items:center;">
+        <div style="display:flex;flex-direction:column;">
+          <label class="text-xs muted uppercase">Search</label>
+          <input id="searchInput" class="filter-control" type="text" placeholder="Search…" />
+        </div>
+      </div>
+
+    </section>
+
+    <main id="results" class="space-y-8"></main>
+    <div id="info" class="mt-6"></div>
+  </div>
+
+<script>
+(async function(){
+  const API_PATH = "/api/method/slurpup.api.production.get_stats";
+  const CATEGORY_SOURCE = "/api/method/frappe.client.get_list";
+
+  const monthInput = document.getElementById('monthInput');
+  const categoryInput = document.getElementById('categoryInput');
+  const searchInput = document.getElementById('searchInput');
+  const resultsEl = document.getElementById('results');
+  const infoEl = document.getElementById('info');
+  const loadingEl = document.getElementById('loading');
+
+  let masterData = [];
+  let currentMonthLabel = "";
+
+  const escapeHtml = s => String(s || '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const fmt = n => new Intl.NumberFormat('en-IN').format(Math.round(n || 0));
+  const defaultMonthLabel = () => {
+    const d = new Date();
+    return d.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+  };
+
+  async function ensureAuthenticatedOrRedirect(){
+    try {
+      const r = await axios.get('/api/method/frappe.auth.get_logged_user');
+      if(!r.data?.message){ window.location.href = '/login'; return false; }
+      return true;
+    } catch { window.location.href = '/login'; return false; }
+  }
+
+  async function applyUserTheme(){
+    try {
+      const ru = await axios.get('/api/method/frappe.auth.get_logged_user');
+      const user = ru.data?.message;
+      if(user){
+        const rv = await axios.get('/api/method/frappe.client.get_value', {
+          params: { doctype:'User', filters: JSON.stringify({ name: user }), fieldname: JSON.stringify(['desk_theme']) }
+        });
+        const theme = rv.data?.message?.desk_theme;
+        document.documentElement.setAttribute('data-theme', theme === 'Dark' ? 'dark' : 'light');
+      }
+    } catch {
+      document.documentElement.setAttribute('data-theme','light');
+    }
+  }
+
+  function showLoading(flag){
+    if(flag) loadingEl.classList.remove('hidden');
+    else loadingEl.classList.add('hidden');
+  }
+
+  async function loadCategories(){
+    try {
+      const res = await axios.get(CATEGORY_SOURCE, {
+        params: { doctype:'Items', fields: JSON.stringify(['category']), limit_page_length: 1000 }
+      });
+      const rows = res.data?.message || [];
+      const set = new Set();
+      rows.forEach(r => {
+        const c = (r.category || '').trim();
+        if(c) set.add(c);
+      });
+      const arr = Array.from(set).sort((a,b)=>a.localeCompare(b));
+      categoryInput.innerHTML = '<option value="all">All</option>';
+      arr.forEach(c => {
+        const o = document.createElement('option');
+        o.value = c; o.textContent = c;
+        categoryInput.appendChild(o);
+      });
+    } catch {}
+  }
+
+  function monthValueToLabel(monthValue) {
+    if(!monthValue) return defaultMonthLabel();
+    const [y,m] = monthValue.split('-').map(Number);
+    if(!y || !m) return defaultMonthLabel();
+    const dt = new Date(y, m-1, 1);
+    return dt.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+  }
+
+  async function fetchForMonthLabel(monthLabel){
+    showLoading(true);
+    infoEl.innerHTML = ''; resultsEl.innerHTML = '';
+    try {
+      const r = await axios.get(API_PATH, { params: { month: monthLabel, category: 'all' }});
+      const payload = r.data || {};
+      masterData = payload.data || payload?.message?.data || [];
+      currentMonthLabel = payload.month || monthLabel;
+      applyCategoryFilter();
+    } catch {
+      infoEl.innerHTML = `<div class="empty-state">Failed to fetch data.</div>`;
+      masterData = [];
+    } finally {
+      showLoading(false);
+    }
+  }
+
+  // 🔥 UPDATED: category + search filter
+  function applyCategoryFilter(){
+    const sel = (categoryInput.value || 'all').trim().toLowerCase();
+    const search = (searchInput.value || "").trim().toLowerCase();
+
+    let list = masterData;
+
+    if(sel !== "all") {
+      list = list.filter(x => ((x.category || "").trim().toLowerCase()) === sel);
+    }
+
+    if(search) {
+      list = list.filter(x => {
+        const r1 = (x.recipe || "").toLowerCase();
+        const r2 = (x.recipe_name || "").toLowerCase();
+        const r3 = (x.category || "").toLowerCase();
+        return r1.includes(search) || r2.includes(search) || r3.includes(search);
+      });
+    }
+
+    renderGrouped(list);
+  }
+
+  function renderGrouped(data){
+    resultsEl.innerHTML = ''; infoEl.innerHTML = '';
+    if(!data || data.length === 0){
+      infoEl.innerHTML = `<div class="empty-state">No data for ${currentMonthLabel}.</div>`;
+      return;
+    }
+
+    const buckets = {};
+    data.forEach(r => {
+      const cat = (r.category && r.category.trim()) ? r.category.trim() : 'Uncategorized';
+      if(!buckets[cat]) buckets[cat] = [];
+      buckets[cat].push(r);
+    });
+
+    const keys = Object.keys(buckets).sort((a,b)=>{
+      if(a === 'Uncategorized') return 1;
+      if(b === 'Uncategorized') return -1;
+      return a.localeCompare(b);
+    });
+
+    keys.forEach(cat => {
+      const list = buckets[cat];
+      let total = 0, unit = '';
+      list.forEach(it => { total += (it.production_qty || 0); unit = it.units || unit; });
+
+      const section = document.createElement('section');
+      section.innerHTML = `
+        <div class="mb-3">
+          <div class="category-title">${escapeHtml(cat)}</div>
+          <div class="text-sm font-semibold mt-1">
+            ${fmt(total)} ${escapeHtml(unit)}
+          </div>
+        </div>
+        <div class="cards-grid"></div>
+      `;
+      const grid = section.querySelector('.cards-grid');
+
+      list.sort((a,b)=>{  
+        const A=(a.recipe_name||a.recipe||'').toLowerCase();
+        const B=(b.recipe_name||b.recipe||'').toLowerCase();
+        if(A === B) return (a.recipe||'').localeCompare(b.recipe||'');
+        return A.localeCompare(B);
+      });
+
+      list.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'mat-card';
+        const rname = escapeHtml(item.recipe || '');
+        const rtitle = escapeHtml(item.recipe_name || '');
+        const qty = fmt(item.production_qty || 0);
+        const unitSafe = escapeHtml(item.units || '');
+
+        card.innerHTML = `
+          <div style="min-width:0;">
+            <div class="card-title" title="${rname}">${rname}</div>
+            <div class="card-sub" title="${rtitle}">${rtitle}</div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;margin-top:6px;">
+            <div>
+              <span class="card-qty">${qty}</span><span class="card-unit">${unitSafe}</span>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      resultsEl.appendChild(section);
+    });
+  }
+
+  categoryInput.addEventListener('change', applyCategoryFilter);
+  searchInput.addEventListener('input', applyCategoryFilter);
+
+  monthInput.addEventListener('change', () => {
+    const label = monthValueToLabel(monthInput.value);
+    fetchForMonthLabel(label);
+  });
+
+  async function init(){
+    const ok = await ensureAuthenticatedOrRedirect();
+    if(!ok) return;
+
+    await applyUserTheme();
+
+    const d = new Date();
+    monthInput.value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+
+    await loadCategories();
+    await fetchForMonthLabel(monthValueToLabel(monthInput.value));
+  }
+
+  init();
+
+})();
+</script>
+
+</body>
+</html>

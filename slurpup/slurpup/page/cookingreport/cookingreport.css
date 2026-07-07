@@ -1,0 +1,11 @@
+
+.tables{
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+
+}
+
+.datatable{
+	margin:5px;
+	--dt-border-color:black;
+}

@@ -1,0 +1,58 @@
+{
+ "actions": [],
+ "autoname": "field:ac_name",
+ "creation": "2021-06-27 13:42:49.489384",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "ac_name",
+  "outstanding",
+  "record"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "outstanding",
+   "fieldtype": "Currency",
+   "label": "Balance",
+   "precision": "2"
+  },
+  {
+   "fieldname": "record",
+   "fieldtype": "Table",
+   "label": "Record",
+   "options": "AccountsTable"
+  },
+  {
+   "fieldname": "ac_name",
+   "fieldtype": "Data",
+   "label": "AccountName",
+   "unique": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2021-06-27 13:48:25.145053",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "Accounts",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

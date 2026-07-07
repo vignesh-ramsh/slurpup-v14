@@ -1,0 +1,121 @@
+{
+ "actions": [],
+ "autoname": "format:{week}_Overall",
+ "creation": "2021-05-11 10:20:35.329466",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "week",
+  "refresh_values",
+  "column_break_4",
+  "startdate",
+  "enddate",
+  "section_break_6",
+  "vegcombination",
+  "recipeinfo",
+  "section_break_9",
+  "total_delivery_price",
+  "column_break_11",
+  "total_discounted_price",
+  "column_break_13",
+  "total_raw_item_price"
+ ],
+ "fields": [
+  {
+   "fieldname": "week",
+   "fieldtype": "Link",
+   "label": "Week",
+   "options": "WeekDef"
+  },
+  {
+   "fieldname": "startdate",
+   "fieldtype": "Date",
+   "label": "StartDate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "enddate",
+   "fieldtype": "Date",
+   "label": "EndDate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "recipeinfo",
+   "fieldtype": "Table",
+   "label": "RecipeInfo",
+   "options": "ProductionOverall_Items",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "refresh_values",
+   "fieldtype": "Button",
+   "label": "Refresh"
+  },
+  {
+   "fieldname": "vegcombination",
+   "fieldtype": "Link",
+   "label": "vegCombination",
+   "options": "VegCombinations"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total_delivery_price",
+   "fieldtype": "Currency",
+   "label": "Total Delivery Price"
+  },
+  {
+   "fieldname": "total_discounted_price",
+   "fieldtype": "Currency",
+   "label": "Total Discounted Price"
+  },
+  {
+   "fieldname": "total_raw_item_price",
+   "fieldtype": "Currency",
+   "label": "Total Raw Item Price"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2021-05-15 23:17:08.744826",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "ProductionWeeklyOverall",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

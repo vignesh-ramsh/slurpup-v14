@@ -1,0 +1,73 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{month}-Wk{weekno}-{year}",
+ "creation": "2021-04-25 11:38:03.844481",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "year",
+  "month",
+  "startdate",
+  "enddate",
+  "weekno"
+ ],
+ "fields": [
+  {
+   "fieldname": "year",
+   "fieldtype": "Select",
+   "label": "Year",
+   "options": "2025\n2026\n2027\n2028\n2029\n2030"
+  },
+  {
+   "fieldname": "month",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Month",
+   "options": "Jan\nFeb\nMar\nApr\nMay\nJun\nJul\nAug\nSep\nOct\nNov\nDec"
+  },
+  {
+   "fieldname": "startdate",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "StartDate"
+  },
+  {
+   "fieldname": "enddate",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "EndDate"
+  },
+  {
+   "fieldname": "weekno",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "WeekNo"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-11-01 21:54:20.861480",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "WeekDef",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

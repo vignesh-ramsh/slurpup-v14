@@ -1,0 +1,105 @@
+{
+ "actions": [],
+ "autoname": "DLVRY-{Customer}-{Date}",
+ "creation": "2021-04-08 18:31:38.313397",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "customer",
+  "product",
+  "units",
+  "date",
+  "packagetype",
+  "packagenos",
+  "cookingweek",
+  "deliveryagent",
+  "deliverystatus",
+  "deliverycost"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer",
+   "fieldtype": "Data",
+   "label": "Customer"
+  },
+  {
+   "columns": 3,
+   "fieldname": "product",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Product",
+   "options": "Items"
+  },
+  {
+   "columns": 2,
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Date"
+  },
+  {
+   "columns": 1,
+   "fieldname": "packagetype",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "PackageType",
+   "options": "PackagingTypes"
+  },
+  {
+   "columns": 1,
+   "fieldname": "packagenos",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "PackageNos"
+  },
+  {
+   "columns": 1,
+   "fieldname": "units",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Units"
+  },
+  {
+   "columns": 2,
+   "fieldname": "cookingweek",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "CookingWeek",
+   "options": "WeekDef"
+  },
+  {
+   "default": "Umapathy",
+   "fieldname": "deliveryagent",
+   "fieldtype": "Link",
+   "label": "DeliveryAgent",
+   "options": "Delivery Partners"
+  },
+  {
+   "default": "NotSet",
+   "fieldname": "deliverystatus",
+   "fieldtype": "Select",
+   "label": "DeliveryStatus",
+   "options": "NotSet\nSent\nCancelled"
+  },
+  {
+   "default": "0",
+   "fieldname": "deliverycost",
+   "fieldtype": "Currency",
+   "label": "DeliveryCost"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-01-27 19:45:08.320325",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "Delivery",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

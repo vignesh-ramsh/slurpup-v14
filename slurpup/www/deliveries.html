@@ -1,0 +1,41 @@
+<h1>Zapster Deliveries</h1>
+	
+<form method="get">
+	<div class="datePicker">
+		<label for="selectedDate">Choose Date :</label>
+		<input type="date" id="selectedDate" name="selectedDate" > 
+		<button type="submit" class="btn btn-primary pull-right">Get</button>
+	</div>
+</form>
+
+<hr>
+<hr>
+
+
+{% if data == 'NoDate' %}
+	<h3> Please select a date above! </h2>
+{%else%}
+	{% if data|length == 0 %}
+	<h3> No Deliveries ! </h3>
+	{%else%}
+		<h3>Date : {{date}} </h3>
+		<table style="width:100%">
+		  <tr>
+		    <th>Name</th>
+		    <th>Address</th> 
+		    <th>PhoneNo</th>
+
+		  </tr>
+		  {% for data1 in data %}
+		    {% for elem in data1 %}
+			   <tr>
+			    <td>{{elem.name1}}</td>
+			    <td>{{elem.address}}</td>
+			    <td>{{elem.phone_no}}</td>
+			  </tr>
+		  {% endfor %}
+		{% endfor %}
+		</table>
+	{% endif %}
+{% endif %}
+

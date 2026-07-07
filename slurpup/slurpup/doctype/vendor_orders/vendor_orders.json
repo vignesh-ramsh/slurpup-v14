@@ -1,0 +1,156 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2021-12-19 12:08:06.150596",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "vendor",
+  "order_name",
+  "column_break_3",
+  "date",
+  "section_break_4",
+  "slurpup_order",
+  "type_of_order",
+  "order",
+  "total",
+  "section_break_9",
+  "vendors_invoice",
+  "attach_invoice",
+  "section_break_11",
+  "delivery_details",
+  "all_delivered",
+  "delivery",
+  "section_break_14",
+  "payment_details",
+  "remaining_amount",
+  "payments_made"
+ ],
+ "fields": [
+  {
+   "fieldname": "vendor",
+   "fieldtype": "Link",
+   "label": "Vendor",
+   "options": "Vendors"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "fieldname": "order_name",
+   "fieldtype": "Data",
+   "label": "Order_Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "order",
+   "fieldtype": "Table",
+   "label": "Order",
+   "options": "Vendor Order Table"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "label": "Total"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "delivery",
+   "fieldtype": "Table",
+   "label": "Delivery",
+   "options": "Vendor Order Delivery Table"
+  },
+  {
+   "fieldname": "all_delivered",
+   "fieldtype": "Button",
+   "label": "All Delivered"
+  },
+  {
+   "fieldname": "attach_invoice",
+   "fieldtype": "Attach",
+   "label": "Attach Invoice"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "remaining_amount",
+   "fieldtype": "Currency",
+   "label": "Remaining Amount"
+  },
+  {
+   "fieldname": "payments_made",
+   "fieldtype": "Table",
+   "label": "Payments Made",
+   "options": "Payments"
+  },
+  {
+   "fieldname": "slurpup_order",
+   "fieldtype": "Heading",
+   "label": "Slurpup Order"
+  },
+  {
+   "fieldname": "vendors_invoice",
+   "fieldtype": "Heading",
+   "label": "Vendors Invoice"
+  },
+  {
+   "fieldname": "delivery_details",
+   "fieldtype": "Heading",
+   "label": "Delivery Details"
+  },
+  {
+   "fieldname": "payment_details",
+   "fieldtype": "Heading",
+   "label": "Payment Details"
+  },
+  {
+   "fieldname": "type_of_order",
+   "fieldtype": "Select",
+   "label": "Type Of Order",
+   "options": "Products\nService"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2021-12-20 18:43:40.084910",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "Vendor Orders",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

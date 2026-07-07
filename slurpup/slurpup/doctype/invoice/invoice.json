@@ -1,0 +1,284 @@
+{
+ "actions": [],
+ "autoname": "format:INV{######}",
+ "creation": "2021-04-14 16:01:59.867989",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "subscription",
+  "month",
+  "status",
+  "column_break_3",
+  "reload_form",
+  "section_break_5",
+  "emailstatus",
+  "mark_sent",
+  "section_break_3",
+  "customer",
+  "phoneno",
+  "email",
+  "column_break_7",
+  "invoice_date",
+  "due_date",
+  "section_break_11",
+  "items",
+  "subtotal",
+  "section_break25",
+  "deliverytable",
+  "delivery_charges",
+  "section_break26",
+  "discount_percentage",
+  "discount_rs",
+  "total",
+  "column_break_69eid",
+  "calculate_gst",
+  "cgst",
+  "sgst",
+  "grand_total",
+  "section_break_20",
+  "add_default_text",
+  "notes",
+  "section_break_24",
+  "payment",
+  "add_payment",
+  "pendingamount",
+  "section_break_28",
+  "paymentsmade"
+ ],
+ "fields": [
+  {
+   "fieldname": "subscription",
+   "fieldtype": "Link",
+   "label": "Subscription",
+   "options": "CustomerOrders"
+  },
+  {
+   "default": "NotPaid",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "PaymentStatus",
+   "options": "NotPaid\nPartial\nPaid"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Customer"
+  },
+  {
+   "fieldname": "phoneno",
+   "fieldtype": "Data",
+   "label": "PhoneNo"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "now",
+   "fieldname": "invoice_date",
+   "fieldtype": "Date",
+   "label": "Invoice Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "InvoiceItems",
+   "read_only": 1
+  },
+  {
+   "fieldname": "subtotal",
+   "fieldtype": "Currency",
+   "label": "SubTotal"
+  },
+  {
+   "default": "0",
+   "fieldname": "delivery_charges",
+   "fieldtype": "Currency",
+   "label": "Delivery Charges",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "discount_percentage",
+   "fieldtype": "Float",
+   "label": "Discount Percentage"
+  },
+  {
+   "default": "0",
+   "fieldname": "discount_rs",
+   "fieldtype": "Currency",
+   "label": "Discount Rs"
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "section_break_20",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_24",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "payment",
+   "fieldtype": "Currency",
+   "label": "Payment"
+  },
+  {
+   "fieldname": "paymentsmade",
+   "fieldtype": "Table",
+   "label": "PaymentsMade",
+   "options": "Payments"
+  },
+  {
+   "fieldname": "section_break_28",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "pendingamount",
+   "fieldtype": "Read Only",
+   "label": "PendingAmount"
+  },
+  {
+   "fieldname": "add_payment",
+   "fieldtype": "Button",
+   "label": "Add Payment"
+  },
+  {
+   "fieldname": "section_break25",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "section_break26",
+   "fieldtype": "Section Break",
+   "label": "Calculation Breakup"
+  },
+  {
+   "fieldname": "deliverytable",
+   "fieldtype": "Table",
+   "label": "DeliveryTable",
+   "options": "InvoiceDeliveryItems"
+  },
+  {
+   "fieldname": "add_default_text",
+   "fieldtype": "Button",
+   "label": "Add Default Text"
+  },
+  {
+   "default": "0",
+   "fieldname": "reload_form",
+   "fieldtype": "Button",
+   "label": "Update"
+  },
+  {
+   "fieldname": "month",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Month"
+  },
+  {
+   "fieldname": "mark_sent",
+   "fieldtype": "Button",
+   "hidden": 1,
+   "label": "Mark Sent"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "Sent",
+   "fieldname": "emailstatus",
+   "fieldtype": "Data",
+   "label": "EmailStatus",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_69eid",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "calculate_gst",
+   "fieldtype": "Check",
+   "label": "Calculate GST"
+  },
+  {
+   "fieldname": "cgst",
+   "fieldtype": "Float",
+   "label": "CGST"
+  },
+  {
+   "fieldname": "sgst",
+   "fieldtype": "Float",
+   "label": "SGST"
+  },
+  {
+   "fieldname": "grand_total",
+   "fieldtype": "Float",
+   "label": "Grand Total"
+  }
+ ],
+ "links": [],
+ "modified": "2025-10-15 22:28:57.670104",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "Invoice",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

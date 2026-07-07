@@ -1,0 +1,45 @@
+{
+ "actions": [],
+ "creation": "2021-07-03 20:12:15.622882",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "heading",
+  "category",
+  "amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "heading",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Heading",
+   "options": "FixedExpenses"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Category"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Amount"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2021-07-03 20:19:06.697160",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "MonthlyFixedCostsTable",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

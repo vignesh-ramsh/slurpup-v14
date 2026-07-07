@@ -1,0 +1,51 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2022-03-27 20:32:55.240638",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "ratename",
+  "minkm",
+  "minkmrate",
+  "ratekm_beyond_min"
+ ],
+ "fields": [
+  {
+   "fieldname": "ratename",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "RateName"
+  },
+  {
+   "fieldname": "minkm",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "MinKm"
+  },
+  {
+   "fieldname": "minkmrate",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "MinKmRate"
+  },
+  {
+   "fieldname": "ratekm_beyond_min",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Rate/Km Beyond Min"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2022-03-27 20:37:56.778385",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "ZapsterRateCard",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

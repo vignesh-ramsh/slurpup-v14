@@ -1,0 +1,208 @@
+{
+ "_comments": "[]",
+ "_liked_by": "[]",
+ "actions": [],
+ "autoname": "field:name1",
+ "creation": "2021-07-03 20:18:35.529322",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "month",
+  "name1",
+  "column_break_2",
+  "monthtext",
+  "year",
+  "section_break_11",
+  "weekly_summary",
+  "section_break_3",
+  "totalplanned",
+  "column_break_5",
+  "totalspent",
+  "column_break_7",
+  "r",
+  "column_break_9",
+  "o",
+  "section_break_14",
+  "fixed_expenses",
+  "total_fixed_costs",
+  "section_break_15",
+  "no_of_invoices",
+  "total_invoiced_amount",
+  "column_break_14",
+  "gettotal",
+  "filterapplied",
+  "section_break_17",
+  "summarize",
+  "money_recieved",
+  "money_spent",
+  "delta"
+ ],
+ "fields": [
+  {
+   "fieldname": "month",
+   "fieldtype": "Date",
+   "label": "Month"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "totalplanned",
+   "fieldtype": "Currency",
+   "label": "TotalPlanned"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "totalspent",
+   "fieldtype": "Currency",
+   "label": "TotalSpent"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "r",
+   "fieldtype": "Percent",
+   "label": "R%"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "no_of_invoices",
+   "fieldtype": "Int",
+   "label": "No of Invoices"
+  },
+  {
+   "fieldname": "total_invoiced_amount",
+   "fieldtype": "Currency",
+   "label": "Total Invoiced Amount"
+  },
+  {
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "fixed_expenses",
+   "fieldtype": "Table",
+   "label": "Fixed Expenses ",
+   "options": "MonthlyFixedCostsTable"
+  },
+  {
+   "fieldname": "total_fixed_costs",
+   "fieldtype": "Currency",
+   "label": "Total Fixed Costs"
+  },
+  {
+   "fieldname": "section_break_17",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "money_recieved",
+   "fieldtype": "Currency",
+   "label": "Money Recieved"
+  },
+  {
+   "fieldname": "money_spent",
+   "fieldtype": "Currency",
+   "label": "Money Spent"
+  },
+  {
+   "fieldname": "delta",
+   "fieldtype": "Currency",
+   "label": "Delta"
+  },
+  {
+   "fieldname": "o",
+   "fieldtype": "Percent",
+   "label": "O%"
+  },
+  {
+   "fieldname": "weekly_summary",
+   "fieldtype": "Table",
+   "label": "Weekly  Summary",
+   "options": "MonthlyCWTable"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gettotal",
+   "fieldtype": "Button",
+   "label": "GetTotal"
+  },
+  {
+   "fieldname": "filterapplied",
+   "fieldtype": "Data",
+   "label": "Filterapplied"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "monthtext",
+   "fieldtype": "Data",
+   "label": "MonthText",
+   "read_only": 1
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Data",
+   "label": "Year",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_15",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "name1",
+   "fieldtype": "Data",
+   "label": "Name",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "summarize",
+   "fieldtype": "Button",
+   "label": "Summarize"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2021-07-04 00:34:35.772677",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "MonthlySummary",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

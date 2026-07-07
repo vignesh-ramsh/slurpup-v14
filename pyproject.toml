@@ -1,0 +1,15 @@
+[project]
+name = "slurpup"
+authors = [
+    {name = "harsha", email = "harsha@slurpup.com"}
+]
+description = "Slurpup ERP"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+
+[tool.flit.module]
+name = "slurpup"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=14.0.0"

@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include slurpup *.css
+recursive-include slurpup *.csv
+recursive-include slurpup *.html
+recursive-include slurpup *.ico
+recursive-include slurpup *.js
+recursive-include slurpup *.json
+recursive-include slurpup *.md
+recursive-include slurpup *.png
+recursive-include slurpup *.py
+recursive-include slurpup *.svg
+recursive-include slurpup *.txt
+recursive-exclude slurpup *.pyc

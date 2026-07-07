@@ -1,0 +1,223 @@
+{
+ "actions": [],
+ "allow_guest_to_view": 1,
+ "allow_rename": 1,
+ "autoname": "field:ordername",
+ "creation": "2021-04-25 15:25:35.032100",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "customer",
+  "month",
+  "ordername",
+  "column_break_2",
+  "ordertype",
+  "monthtext",
+  "year",
+  "section_break_11",
+  "subscription_creator",
+  "product",
+  "unitsdelivery",
+  "enablerange",
+  "adddates",
+  "addentries",
+  "column_break_9",
+  "packaging_type",
+  "packaging_no",
+  "deliveryagent",
+  "section_break_10",
+  "deliveries",
+  "section_break_20",
+  "invoice_details",
+  "invoice_status",
+  "invoiceno",
+  "section_break_6",
+  "get",
+  "usual_order_details",
+  "update"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customers",
+   "reqd": 1
+  },
+  {
+   "fieldname": "month",
+   "fieldtype": "Date",
+   "label": "SelectMonth"
+  },
+  {
+   "fieldname": "ordername",
+   "fieldtype": "Data",
+   "label": "OrderName",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ordertype",
+   "fieldtype": "Select",
+   "label": "OrderType",
+   "options": "Subscription\nOneOff\nSample",
+   "reqd": 1
+  },
+  {
+   "fieldname": "monthtext",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Month",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "subscription_creator",
+   "fieldtype": "Heading",
+   "label": "Order Creator"
+  },
+  {
+   "fieldname": "product",
+   "fieldtype": "Link",
+   "label": "Product",
+   "options": "Items"
+  },
+  {
+   "default": "1",
+   "fieldname": "unitsdelivery",
+   "fieldtype": "Float",
+   "label": "Units/Delivery"
+  },
+  {
+   "default": "0",
+   "fieldname": "enablerange",
+   "fieldtype": "Check",
+   "label": "EnableRange"
+  },
+  {
+   "fieldname": "adddates",
+   "fieldtype": "Date",
+   "label": "AddDates"
+  },
+  {
+   "fieldname": "addentries",
+   "fieldtype": "Button",
+   "label": "AddEntries"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "packaging_type",
+   "fieldtype": "Link",
+   "label": "Packaging Type",
+   "options": "PackagingTypes"
+  },
+  {
+   "fieldname": "packaging_no",
+   "fieldtype": "Int",
+   "label": "Packaging No"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "deliveries",
+   "fieldtype": "Table",
+   "label": "Deliveries",
+   "options": "Delivery"
+  },
+  {
+   "fieldname": "section_break_20",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "invoice_details",
+   "fieldtype": "Heading",
+   "label": "Invoice Details"
+  },
+  {
+   "default": "Not Invoiced",
+   "fieldname": "invoice_status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "InvoiceStatus",
+   "read_only": 1
+  },
+  {
+   "default": "Not Invoiced",
+   "fieldname": "invoiceno",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "InvoiceNo",
+   "read_only": 1
+  },
+  {
+   "default": "Umapathy",
+   "fieldname": "deliveryagent",
+   "fieldtype": "Link",
+   "label": "DeliveryAgent",
+   "options": "Delivery Partners"
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "label": "Year",
+   "read_only": 1
+  },
+  {
+   "fieldname": "usual_order_details",
+   "fieldtype": "Small Text",
+   "label": "Usual Order Details"
+  },
+  {
+   "fieldname": "update",
+   "fieldtype": "Button",
+   "label": "Update"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "get",
+   "fieldtype": "Button",
+   "label": "Get"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-07 19:24:46.135320",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "CustomerOrders",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}
