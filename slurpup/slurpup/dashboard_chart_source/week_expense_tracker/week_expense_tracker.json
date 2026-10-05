@@ -1,0 +1,13 @@
+{
+ "creation": "2026-09-14 11:17:50.857700",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart Source",
+ "idx": 0,
+ "modified": "2026-09-14 11:17:50.857700",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "Week Expense Tracker",
+ "owner": "Administrator",
+ "source_name": "Week Expense Tracker",
+ "timeseries": 0
+}

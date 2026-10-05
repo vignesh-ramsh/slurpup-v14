@@ -1,0 +1,26 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "creation": "2026-09-14 00:15:36.651242",
+ "disable_prepared_report": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "modified": "2026-09-14 00:20:07.907452",
+ "modified_by": "Administrator",
+ "module": "Slurpup",
+ "name": "Expense Tracker",
+ "owner": "muttsnative@gmail.com",
+ "prepared_report": 1,
+ "ref_doctype": "WeeklyExpenses",
+ "report_name": "Expense Tracker",
+ "report_type": "Custom Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ]
+}
