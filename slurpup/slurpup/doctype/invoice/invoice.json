@@ -2,6 +2,7 @@
  "actions": [],
  "autoname": "format:INV{######}",
  "creation": "2021-04-14 16:01:59.867989",
+ "default_email_template": "InvoiceTemplate",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
@@ -259,10 +260,11 @@
   }
  ],
  "links": [],
- "modified": "2025-10-15 22:28:57.670104",
+ "modified": "2026-09-19 14:58:32.988361",
  "modified_by": "Administrator",
  "module": "Slurpup",
  "name": "Invoice",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
@@ -280,5 +282,6 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
+ "states": [],
  "track_changes": 1
 }

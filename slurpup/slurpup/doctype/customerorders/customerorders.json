@@ -197,11 +197,13 @@
   }
  ],
  "index_web_pages_for_search": 1,
+ "is_calendar_and_gantt": 1,
  "links": [],
- "modified": "2026-02-07 19:24:46.135320",
+ "modified": "2026-09-14 19:49:19.410916",
  "modified_by": "Administrator",
  "module": "Slurpup",
  "name": "CustomerOrders",
+ "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {
@@ -219,5 +221,6 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
+ "states": [],
  "track_changes": 1
 }

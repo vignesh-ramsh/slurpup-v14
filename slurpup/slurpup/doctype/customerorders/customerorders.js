@@ -30,15 +30,32 @@ frappe.ui.form.on('CustomerOrders', {
             });
         }
 
-		frm.add_custom_button('Show Calender', () => {
+		// frm.add_custom_button('Show Calender', () => {
+		// 	if (frm.doc.__unsaved === 1) {
+		// 		frappe.msgprint("Save this Document first")
+		// 	} else {
+		// 		frappe.set_route("List", "CustomerOrders", "Calendar", "Default");
+		// 		frappe.route_options = {
+		// 			"name": frm.doc.name
+		// 		};
+		// 	}
+		// });
+		frm.add_custom_button('Show Calendar', () => {
 			if (frm.doc.__unsaved === 1) {
-				frappe.msgprint("Save this Document first")
-			} else {
-				frappe.set_route("List", "CustomerOrders", "Calendar", "Default");
-				frappe.route_options = {
-					"name": frm.doc.name
-				};
+				frappe.msgprint("Save this Document first");
+				return;
 			}
+
+			frappe.route_options = {
+				name: frm.doc.name
+			};
+
+			frappe.set_route(
+				frappe.router.slug("CustomerOrders"),
+				"view",
+				"calendar",
+				"default"
+			);
 		});
 
 		// If form has already been saved then add a button to update the invoice.
